@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QuickCite</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="brand"><img src="icons/48.png" width="32" height="32" alt=""><h1>QuickCite</h1></div><label class="switch"><input id="autoCopy" type="checkbox"> <span>Auto-copy</span></label></header>
+<main>
+  <div class="stylebar"><div><span class="small">Citation style</span><div id="styleName">Leeds Harvard · Accessed YMD</div></div><button id="styleToggle" class="secondary" type="button" aria-expanded="false">Change</button></div>
+  <section id="stylePanel" hidden>
+    <label for="styleFile">Upload an independent CSL file</label>
+    <input type="file" id="styleFile" accept=".csl,.xml,application/xml,text/xml">
+    <button id="resetStyle" type="button" class="secondary">Restore Leeds Harvard</button>
+    <p class="hint">Your custom style stays on this browser. Dependent styles must be replaced with their independent parent style.</p>
+  </section>
+  <div id="status" class="status" role="status" aria-live="polite">Reading current page…</div>
+  <div id="preview" class="reference" aria-label="Formatted citation" aria-live="polite">Preparing reference…</div>
+  <div class="actions"><button id="copyRich" type="button" class="primary" disabled><span class="copy-label">Copy citation</span></button><button id="copyPlain" type="button" class="secondary" disabled>Plain text</button></div>
+  <div id="warning" class="notice" hidden></div>
+  <details id="metadata">
+    <summary>Edit source details</summary>
+    <form id="editor">
+      <label for="type">Source type</label><select id="type">
+        <option value="webpage">Webpage</option><option value="article-journal">Journal article</option><option value="article-newspaper">Newspaper article</option><option value="article-magazine">Magazine article</option><option value="book">Book</option><option value="chapter">Book chapter</option><option value="paper-conference">Conference paper</option><option value="report">Report</option><option value="thesis">Thesis</option><option value="post-weblog">Blog post</option><option value="article">Preprint / article</option><option value="dataset">Dataset</option>
+      </select>
+      <label for="title">Title</label><textarea id="title" rows="2"></textarea>
+      <label for="authors">Authors</label><textarea id="authors" rows="3" placeholder="Smith, Jane&#10;Chen, Alex&#10;org: Example Institute"></textarea>
+      <span class="hint">One per line; Family, Given. Use org: for an organisation.</span>
+      <label for="container">Journal / website / book title</label><input id="container">
+      <div class="pair"><div><label for="date">Published date</label><input id="date" placeholder="YYYY-MM-DD"></div><div><label for="accessed">Accessed</label><input id="accessed" type="date"></div></div>
+      <div class="triple"><div><label for="volume">Volume</label><input id="volume"></div><div><label for="issue">Issue</label><input id="issue"></div><div><label for="page">Pages / article no.</label><input id="page"></div></div>
+      <label for="doi">DOI</label><div class="doi-row"><input id="doi" placeholder="10.xxxx/…"><button id="lookup" class="secondary" type="button">Look up</button></div>
+      <span class="hint">Clicking Look up sends the DOI to Crossref over HTTPS; Crossref may log the request and your IP address. Missing fields are filled without replacing your edits.</span>
+      <label for="url">URL</label><input id="url" type="url">
+      <div class="pair"><div><label for="publisher">Publisher</label><input id="publisher"></div><div><label for="place">Publisher place</label><input id="place"></div></div>
+      <div class="pair"><div><label for="isbn">ISBN</label><input id="isbn"></div><div><label for="edition">Edition</label><input id="edition"></div></div>
+      <label for="genre">Genre / thesis type</label><input id="genre">
+      <button type="button" class="secondary" id="restorePage">Restore page metadata</button>
+    </form>
+  </details>
+</main>
+<footer><span>Local formatting · No account required</span><span class="footer-links"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a><a href="notices.html" target="_blank" rel="noopener noreferrer">Licences</a></span></footer>
+<script src="vendor/citeproc.js"></script><script src="extract.js"></script><script src="core.js"></script><script src="popup.js"></script>
+</body>
+</html>
