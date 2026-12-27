@@ -44,17 +44,28 @@ async function popupTest(savedAutoCopy=false){
  el('title').dispatchEvent(new w.Event('input',{bubbles:true}));
  assert.ok(clipboard[0].rich['text/html']);assert.ok(clipboard[0].rich['text/plain']);
  assert.equal(el('accessed').value,w.CiteCore.nowDate());assert.match(el('preview').textContent,/\[Accessed \d{4} \w+ \d+\]$/);
+ assert.equal(el('inTextPreview').textContent,'(Wang and Smith, 2025)');
  assert.equal(el('preview').querySelector('i').textContent,'Science Examples');console.log('PASS popup rich/plain clipboard payload and local date (mock APIs)');
  el('title').value='Edited title';el('title').dispatchEvent(new w.Event('input',{bubbles:true}));assert.match(el('preview').textContent,/Edited title/);
- el('copyPlain').click();await until(()=>clipboard.length===2&&el('status').textContent==='Copied plain text');assert.match(clipboard[1].text,/Edited title/);console.log('PASS editable metadata and plain copy (mock APIs)');
+ el('copyPlain').click();await until(()=>clipboard.length===2&&el('status').textContent==='Copied: Plain text');assert.match(clipboard[1].text,/Edited title/);console.log('PASS editable metadata and plain copy (mock APIs)');
  assert.equal(el('copyRich').textContent,'Copy citation');
- el('copyRich').click();await until(()=>el('copyRich').classList.contains('is-copied'));assert.equal(el('copyRich').textContent,'Citation Copied');assert.equal(clipboard.length,3);console.log('PASS successful manual copy updates button label');
+ el('copyRich').click();await until(()=>el('copyRich').classList.contains('is-copied'));assert.equal(el('copyRich').textContent,'Copied');assert.equal(clipboard.length,3);console.log('PASS successful manual copy updates button label');
  await until(()=>el('copyRich').textContent==='Copy citation');assert.ok(el('copyRich').classList.contains('copy-reset'));console.log('PASS confirmation resets automatically');
  el('copyRich').click();await until(()=>el('copyRich').classList.contains('is-copied'));el('title').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(el('copyRich').textContent,'Copy citation');console.log('PASS editing clears stale confirmation');
  const originalWrite=w.navigator.clipboard.write;w.navigator.clipboard.write=async()=>{throw new Error('Denied');};w.document.execCommand=()=>false;
  el('copyRich').click();await until(()=>el('status').classList.contains('error'));assert.equal(el('copyRich').textContent,'Copy citation');console.log('PASS blocked clipboard never shows copied confirmation');
  w.document.execCommand=()=>{const ev=new w.Event('copy',{cancelable:true});Object.defineProperty(ev,'clipboardData',{value:{setData(){}}});w.document.dispatchEvent(ev);return true;};
- el('copyRich').click();await until(()=>el('copyRich').classList.contains('is-copied'));assert.equal(el('copyRich').textContent,'Citation Copied');console.log('PASS fallback copy shows confirmation');
+ el('copyRich').click();await until(()=>el('copyRich').classList.contains('is-copied'));assert.equal(el('copyRich').textContent,'Copied');console.log('PASS fallback copy shows confirmation');
+ w.navigator.clipboard.write=originalWrite;
+ el('authors').value='Jose, Binny\nSmith, Alex\nChen, Jade';el('date').value='2025';el('authors').dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert.equal(el('inTextPreview').textContent,'(Jose et al., 2025)');
+ const referenceBefore=el('preview').textContent, countBefore=clipboard.length;
+ el('copyInText').click();await until(()=>el('copyInText').classList.contains('is-copied'));
+ assert.equal(el('copyInText').textContent,'Copied');assert.equal(clipboard.length,countBefore+1);
+ const reader=new w.FileReader();const copied=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsText(clipboard.at(-1).rich['text/plain']);});
+ assert.equal(copied,'(Jose et al., 2025)');assert.ok(clipboard.at(-1).rich['text/html']);assert.equal(el('preview').textContent,referenceBefore);console.log('PASS separate in-text rich/plain copy and confirmation');
+ el('date').value='2024';el('date').dispatchEvent(new w.Event('input',{bubbles:true}));assert.equal(el('inTextPreview').textContent,'(Jose et al., 2024)');assert.equal(el('copyInText').textContent,'Copy in-text');console.log('PASS live in-text preview and stale confirmation reset');
+ w.navigator.clipboard.write=async()=>{throw Error('Denied');};w.document.execCommand=()=>false;el('copyInText').click();await until(()=>el('status').classList.contains('error'));assert.equal(el('copyInText').textContent,'Copy in-text');console.log('PASS failed in-text copy does not show success');
  w.navigator.clipboard.write=originalWrite;
  const file=el('styleFile');let contents=script('styles/Leeds-Harvard-Accessed-YMD.csl').replace(/<title>[^<]+<\/title>/,'<title>TEST custom CSL</title>');
  Object.defineProperty(file,'files',{configurable:true,value:[{size:contents.length,text:async()=>contents}]});file.dispatchEvent(new w.Event('change'));await until(()=>el('styleName').textContent==='TEST custom CSL');assert.equal(storage.style,contents);console.log('PASS custom style upload and persistence (mock APIs)');
@@ -71,4 +82,4 @@ async function popupTest(savedAutoCopy=false){
  assert.equal(el('preview').querySelector('script,img,svg,iframe,a'),null);console.log('PASS preview strips active elements');
  d.window.close();
 }
-popupTest().then(()=>popupTest(true)).then(()=>console.log('23 DOM / popup tests passed')).catch(e=>{console.error(e);process.exitCode=1;});
+popupTest().then(()=>popupTest(true)).then(()=>console.log('26 DOM / popup tests passed')).catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,1 +1,1 @@
-{"name":"citequick-validation","private":true,"scripts":{"test":"node core.test.cjs && node dom.test.cjs"},"devDependencies":{"jsdom":"31.3.0"}}
+{"name":"citequick-validation","private":true,"scripts":{"test":"node core.test.cjs && node popup-copy.test.cjs && node dom.test.cjs"},"devDependencies":{"jsdom":"31.3.0"}}

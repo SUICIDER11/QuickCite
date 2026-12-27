@@ -21,4 +21,29 @@ test('names and organisations',()=>assert.deepEqual(Core.authorNames('Wang, Zhen
 test('DOI normalization and invalid input',()=>{assert.equal(Core.normalizeDoi('https://doi.org/10.1234/ab%2Fcd'),'10.1234/ab/cd');assert.equal(Core.normalizeDoi('https://example.org'),'');});
 test('crossref mapping',()=>{const x=Core.crossrefToMetadata({type:'journal-article',title:['Paper'],DOI:'10.1234/abc',author:[{family:'Smith',given:'Alex'}],published:{'date-parts':[[2024,7]]}});assert.equal(x.type,'article-journal');assert.equal(x.authors,'Smith, Alex');assert.equal(x.date,'2024-7')});
 test('alternative independent style honored',()=>{const changed=style.replace('<date-part name="year"/>\n              <date-part name="month" form="long"/>\n              <date-part name="day"/>','<date-part name="day"/>\n              <date-part name="month" form="long"/>\n              <date-part name="year"/>');const r=Core.render(CSL,changed,locales,Core.toItem({...common,type:'webpage',url:'https://example.org'}));assert.match(r.text,/Accessed 26 December 2026/)});
+test('three authors use et al. in the in-text citation, not the full reference',()=>{
+ const r=render({authors:'Jose, Binny\nSmith, Alex\nChen, Jade',type:'article-journal',doi:'10.1234/example'});
+ assert.deepEqual(r.inText,{html:'(Jose et al., 2025)',text:'(Jose et al., 2025)'});
+ assert.match(r.text,/Jose, B., Smith, A. and Chen, J./);
+ assert.match(r.text,/\[Accessed 2026 December 26\]$/);
+});
+test('one and two authors',()=>{
+ assert.equal(render({authors:'Jose, Binny'}).inText.text,'(Jose, 2025)');
+ assert.equal(render({authors:'Jose, Binny\nSmith, Alex'}).inText.text,'(Jose and Smith, 2025)');
+});
+test('corporate and missing author',()=>{
+ assert.equal(render({authors:'org: University of Leeds'}).inText.text,'(University of Leeds, 2025)');
+ assert.equal(render({authors:''}).inText.text,'(Anon, 2025)');
+});
+test('in-text citation uses publication date rather than access date',()=>{
+ const r=render({date:'2024',accessed:'2026-12-26'});
+ assert.equal(r.inText.text,'(Example, 2024)');
+ assert.doesNotMatch(render({date:''}).inText.text,/2026/);
+});
+test('uploaded custom CSL citation layout determines the output',()=>{
+ const custom=style.replace('<layout prefix="(" suffix=")" delimiter="; ">','<layout prefix="[" suffix="]" delimiter="; ">');
+ const r=Core.render(CSL,custom,locales,Core.toItem(common));
+ assert.equal(r.inText.text,'[Example, 2025]');
+ assert.equal(r.text,render({}).text);
+});
 console.log(n+' tests passed');
