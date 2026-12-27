@@ -1,4 +1,4 @@
-# QuickCite 1.0.2 — publishing checklist
+# QuickCite 1.0.3 — publishing checklist
 
 ## 1. Store package
 Upload the separate QuickCite-Store.zip containing manifest.json directly at its ZIP root. The store package excludes development-only tests and TEST-RESULTS.txt but retains all runtime code, styles, full licence documents, unminified citeproc-js source, dated modifications and attribution records. For manual installation, extract QuickCite.zip and load its QuickCite folder. Do not upload the outer folder archive to the Chrome Developer Dashboard.
@@ -11,7 +11,7 @@ No public hosting or store submission has been performed.
 Name: QuickCite — One-click citations
 Category: Productivity
 Summary: Copy formatted webpage and journal citations with an editable CSL style and access date.
-Description: QuickCite reads bibliographic metadata from the current tab when invoked, formats citations locally with a built-in custom Leeds Harvard style or your own independent CSL file, and copies rich or plain text. Edit source details and optionally look up missing metadata by DOI using Crossref. Formatting requires no desktop application, account or subscription. The optional DOI lookup sends the DOI to Crossref, which may log the IP address and request. Auto-copy is optional and off by default on a fresh installation.
+Description: QuickCite reads bibliographic metadata from the current tab when invoked, formats full references and in-text citations locally with a built-in custom Leeds Harvard style or your own independent CSL file, and copies rich or plain text. Edit source details and optionally look up missing metadata by DOI using Crossref. Formatting requires no desktop application, account or subscription. The optional DOI lookup sends the DOI to Crossref, which may log the IP address and request. Auto-copy is optional and off by default on a fresh installation.
 
 ## 4. Privacy practices / permission justifications
 Single purpose: generate, edit and copy bibliographic references for the current webpage or scholarly article in the user's selected CSL style.

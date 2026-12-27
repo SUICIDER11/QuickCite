@@ -12,8 +12,16 @@
     <p class="hint">Your custom style stays on this browser. Dependent styles must be replaced with their independent parent style.</p>
   </section>
   <div id="status" class="status" role="status" aria-live="polite">Reading current page…</div>
+  <div class="output-label" id="referenceLabel">Full reference</div>
   <div id="preview" class="reference" aria-label="Formatted citation" aria-live="polite">Preparing reference…</div>
   <div class="actions"><button id="copyRich" type="button" class="primary" disabled><span class="copy-label">Copy citation</span></button><button id="copyPlain" type="button" class="secondary" disabled>Plain text</button></div>
+  <section class="in-text-section" aria-labelledby="inTextLabel">
+    <div class="output-label" id="inTextLabel">In-text citation</div>
+    <div class="in-text-row">
+      <div id="inTextPreview" class="in-text-preview" aria-live="polite">Preparing citation…</div>
+      <button id="copyInText" type="button" class="secondary" disabled><span class="copy-label">Copy in-text</span></button>
+    </div>
+  </section>
   <div id="warning" class="notice" hidden></div>
   <details id="metadata">
     <summary>Edit source details</summary>

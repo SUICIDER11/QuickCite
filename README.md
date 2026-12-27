@@ -1,5 +1,5 @@
 # QuickCite — one-click citations for Opera GX
-Version 1.0.2. No account, desktop software, or subscription is required.
+Version 1.0.3. No account, desktop software, or subscription is required.
 
 ## Install
 1. Extract the ZIP to a permanent folder (for example Documents). **Do not load the ZIP itself.**
@@ -8,14 +8,15 @@ Version 1.0.2. No account, desktop software, or subscription is required.
 4. Click Load unpacked (some versions say Load Extension).
 5. Choose the extracted **QuickCite** folder containing `manifest.json`.
 6. Pin QuickCite from Opera's extensions menu if desired.
-7. Visit a normal HTTPS webpage or an academic article and click QuickCite's toolbar icon. Wait for "Copied citation — rich text + plain text", then press Ctrl+V in Word, Google Docs, or another editor.
+7. Visit a normal HTTPS webpage or an academic article and click QuickCite's toolbar icon. Click Copy citation or Copy in-text, then press Ctrl+V in Word, Google Docs, or another editor.
 
 For Chrome/Edge, use chrome://extensions or edge://extensions instead. Keep the extracted folder in place. This is an unpacked extension, not a signed Opera Add-ons Store package.
 
 ## How to use
 - **Auto-copy** is off by default on first use; saved preferences are respected. Clicking the icon reads the active page, records the local calendar date, formats the bibliography entry, and attempts to copy it automatically only if Auto-copy is enabled. The popup stays open for review. If a browser rejects the automatic clipboard write, use Copy citation.
-- **Copy citation** shows an animated “Citation Copied” confirmation for 1.8 seconds after a successful manual copy, then returns to its original label. It writes both HTML and plain text so applications supporting formatted paste can retain italic and bold text.
-- **Plain text** copies the unformatted entry.
+- **Copy citation** shows an animated “Copied” confirmation for 1.8 seconds after a successful manual copy, then returns to its original label. It writes both HTML and plain text so applications supporting formatted paste can retain italic and bold text.
+- **Plain text** copies the unformatted full reference.
+- **In-text citation** displays a separate citation from the selected CSL style, e.g. (Jose et al., 2025). Click **Copy in-text** to copy it in rich and plain formats; the button confirms successful copying. It updates with metadata and style changes. Auto-copy still copies the full reference. Numeric and note styles follow their own CSL citation layouts; document-wide numbering and disambiguation are not managed by this single-source popup.
 - Expand **Edit source details** to correct title, author, publication date, DOI, URL, journal, volume, issue, pages and other fields. Edited results are previewed immediately; click Copy citation to copy the revision. Edits are temporary until copied, not retained as a citation library.
 - Authors are one per line (Family, Given), or prefix with `org:` for a literal organisation name.
 - **Look up** makes an optional request to Crossref using only the DOI after a permission prompt. It fills missing metadata (and upgrades a generic webpage type when appropriate); it does not overwrite an existing title or author. If publisher metadata is wrong, edit it directly. Crossref may not cover every DOI (such as some DataCite records).
@@ -41,12 +42,13 @@ The extension takes the access date from the local computer's calendar when invo
 See TEST-RESULTS.txt. Runtime has no npm dependencies to install. Development-only tests:
 ```
 node tests/core.test.cjs
+node tests/popup-copy.test.cjs
 cd tests
 npm install
 npm test
 ```
 Node 24 was used. Tests use local fixture HTML and simulated extension APIs, no real Crossref request.
-The environment did not have a working Chromium executable and browser downloads were blocked, so the actual Opera GX installation, toolbar invocation and operating-system clipboard were NOT live-tested.
+The 1.0.3 core and isolated controller tests passed. The jsdom test suite was updated but could not be rerun because the development dependency was not available in this environment. The actual Opera GX installation, toolbar invocation and operating-system clipboard were NOT live-tested.
 
 ### Live smoke test after installing
 1. Open an ordinary news or educational website; click the pinned extension. Paste into a plain text editor. Confirm the URL and today's date are present.

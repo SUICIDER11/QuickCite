@@ -3,18 +3,18 @@ const $ = id => document.getElementById(id);
 const fields=['type','title','authors','container','date','accessed','volume','issue','page','doi','url','publisher','place','isbn','edition','genre'];
 const DEFAULT_STYLE='styles/Leeds-Harvard-Accessed-YMD.csl';
 let defaultStyle, style, locales={}, original={}, result=null, busy=false, initialised=false, restricted=false;
-let copyFeedbackTimer;
-function setCopyFeedback(copied) {
-  clearTimeout(copyFeedbackTimer);
-  const button=$('copyRich'), label=button.querySelector('.copy-label');
+const copyFeedbackTimers={};
+function setCopyFeedback(copied,id='copyRich') {
+  clearTimeout(copyFeedbackTimers[id]);
+  const button=$(id), label=button.querySelector('.copy-label');
   const wasCopied=button.classList.contains('is-copied');
   if(copied){
-    label.textContent='Citation Copied';
+    label.textContent='Copied';
     button.classList.remove('copy-reset');
     button.classList.add('is-copied');
-    copyFeedbackTimer=setTimeout(()=>setCopyFeedback(false),1800);
+    copyFeedbackTimers[id]=setTimeout(()=>setCopyFeedback(false,id),1800);
   }else if(wasCopied){
-    label.textContent='Copy citation';
+    label.textContent=id==='copyInText'?'Copy in-text':'Copy citation';
     button.classList.remove('is-copied');
     button.classList.add('copy-reset');
   }
@@ -51,13 +51,21 @@ function safeHtml(html) {
   for(const n of source.content.childNodes)wrapper.appendChild(copy(n));return wrapper.innerHTML;
 }
 function refresh(){
-  setCopyFeedback(false);
+  setCopyFeedback(false);setCopyFeedback(false,'copyInText');
   if(!style)return false;
   try {
     const m=formData(); result=CiteCore.render(CSL,style,locales,CiteCore.toItem(m));
     result.html=safeHtml(result.html);
     $('preview').innerHTML=result.html;
     $('copyRich').disabled=$('copyPlain').disabled=false;
+    if(result.inText){
+      result.inText.html=safeHtml(result.inText.html);
+      $('inTextPreview').innerHTML=result.inText.html;
+      $('copyInText').disabled=false;
+    }else{
+      $('inTextPreview').textContent='Unavailable in this CSL style.';
+      $('copyInText').disabled=true;
+    }
     let warnings=[];
     if(restricted)warnings.push('Browser prevented page extraction. Enter missing source details manually.');
     if(!m.authors.trim())warnings.push('No author detected.');
@@ -67,14 +75,15 @@ function refresh(){
     if(!m.accessed)warnings.push('No access date entered.');
     $('warning').hidden=!warnings.length; $('warning').textContent=warnings.join(' ')+' Review source details if needed.';
     return true;
-  }catch(e){result=null;$('preview').textContent='Unable to format citation.';$('copyRich').disabled=$('copyPlain').disabled=true;status(e.message||'CSL formatting failed.','error');return false;}
+  }catch(e){result=null;$('preview').textContent='Unable to format citation.';$('copyRich').disabled=$('copyPlain').disabled=$('copyInText').disabled=true;$('inTextPreview').textContent='Unable to format citation.';status(e.message||'CSL formatting failed.','error');return false;}
 }
-async function copyCitation(rich=true,manualFeedback=false){
-  if(!result||busy)return;
-  const copiedResult=result, value={...result};busy=true;
+async function copyCitation(rich=true,manualFeedback=false,inText=false){
+  if(!result||busy|| (inText&&!result.inText))return;
+  const copiedResult=result, value=inText?{...result.inText}:{html:result.html,text:result.text};
+  const buttonId=inText?'copyInText':'copyRich';busy=true;
   const success=()=>{
-    status(rich?'Copied citation':'Copied plain text','success');
-    if(rich&&manualFeedback&&result===copiedResult)setCopyFeedback(true);
+    status(inText?'Copied: In-text citation':rich?'Copied: Citation':'Copied: Plain text','success');
+    if(rich&&manualFeedback&&result===copiedResult)setCopyFeedback(true,buttonId);
   };
   try{
     if(rich && navigator.clipboard?.write && typeof ClipboardItem!=='undefined'){
@@ -91,7 +100,7 @@ async function copyCitation(rich=true,manualFeedback=false){
       try{if(!document.execCommand('copy')||!sent)throw new Error('Clipboard write blocked');}
       finally{document.removeEventListener('copy',handler);}
       success();
-    }catch(_){if(rich&&manualFeedback)setCopyFeedback(false);status('Automatic copy blocked. Click Copy citation to retry.','error');}
+    }catch(_){if(rich&&manualFeedback)setCopyFeedback(false,buttonId);status(inText?'In-text copy blocked. Click Copy in-text to retry.':'Clipboard copy blocked. Click Copy citation to retry.','error');}
   }finally{busy=false;}
 }
 async function loadLocales(){
@@ -123,6 +132,7 @@ $('autoCopy').addEventListener('change',()=>chrome.storage.local.set({autoCopy:$
 $('editor').addEventListener('input',()=>{if(initialised&&refresh())status('Edited citation ready; click Copy citation.');});
 $('copyRich').addEventListener('click',()=>copyCitation(true,true));
 $('copyPlain').addEventListener('click',()=>copyCitation(false));
+$('copyInText').addEventListener('click',()=>copyCitation(true,true,true));
 $('restorePage').addEventListener('click',()=>{setForm(original);if(refresh())status('Original page details restored.');});
 $('styleFile').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;

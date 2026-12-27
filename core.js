@@ -58,7 +58,21 @@
     const html=b[1].join('').trim();
     eng.setOutputFormat('text');
     const t=eng.makeBibliography();
-    return {html,text:t[1].join('').trim()};
+    const text=t[1].join('').trim();
+    // Use the selected CSL's citation layout, not hard-coded author/year rules.
+    // Keep reference generation available if a custom style cannot render a citation.
+    let inText=null;
+    try {
+      const citeEngine=new CSL.Engine(sys,style);
+      citeEngine.updateItems([item.id]);
+      const cluster=[{id:item.id}];
+      citeEngine.setOutputFormat('html');
+      const citationHtml=citeEngine.makeCitationCluster(cluster).trim();
+      citeEngine.setOutputFormat('text');
+      const citationText=citeEngine.makeCitationCluster(cluster).trim();
+      if(citationHtml && citationText && !citationText.includes('[CSL STYLE ERROR:')) inText={html:citationHtml,text:citationText};
+    } catch (_) {}
+    return {html,text,inText};
   }
   function crossrefToMetadata(r) {
     const fields={};

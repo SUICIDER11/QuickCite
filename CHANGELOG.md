@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-12-27
+- Generate and preview a separate in-text citation using the selected CSL style.
+- Copy in-text citations in rich and plain text with animated “Copied” feedback.
+- Preserve existing bibliography formatting, access dates and auto-copy behavior.
+
 ## 1.0.2 — 2026-12-26
 - Added privacy and third-party licence pages and full licence texts.
 - Documented citeproc-js source modifications and attribution.

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "QuickCite \u2014 One-click citations",
-  "version": "1.0.2",
-  "description": "Copy a formatted reference from the current page, with your own CSL style and access date.",
+  "version": "1.0.3",
+  "description": "Copy full references and in-text citations from the current page using your CSL style.",
   "permissions": [
     "activeTab",
     "scripting",

@@ -1,5 +1,4 @@
-QuickCite 1.0.2 — validation results
-Node version:
+QuickCite 1.0.3 — validation results
 v24.24.0
 PASS journal DOI precedes final YMD access date and formatting retained
 PASS webpage URL and access date
@@ -11,29 +10,20 @@ PASS names and organisations
 PASS DOI normalization and invalid input
 PASS crossref mapping
 PASS alternative independent style honored
-10 tests passed
-PASS Highwire academic metadata
-PASS JSON-LD nested journal and authors
-PASS Open Graph webpage
-PASS fallback metadata
-PASS malformed JSON handled
-PASS default Auto-copy remains off
-PASS popup rich/plain clipboard payload and local date (mock APIs)
-PASS editable metadata and plain copy (mock APIs)
-PASS successful manual copy updates button label
-PASS confirmation resets automatically
-PASS editing clears stale confirmation
-PASS blocked clipboard never shows copied confirmation
-PASS fallback copy shows confirmation
-PASS custom style upload and persistence (mock APIs)
-PASS invalid style rejected without losing working style
-PASS restore default style
-PASS declined Crossref permission prevents network request
-PASS optional DOI lookup fills missing fields and preserves edits (mock API)
-PASS DOI request omits credentials/referrer and blocks redirects
-PASS privacy and licence links present
-PASS auto-copy setting persisted
-PASS preview strips active elements
-PASS saved Auto-copy preference still performs automatic rich copy
-23 DOM / popup tests passed
-Live browser installation, CSP enforcement and system clipboard: not live-tested; browser APIs simulated.
+PASS three authors use et al. in the in-text citation, not the full reference
+PASS one and two authors
+PASS corporate and missing author
+PASS in-text citation uses publication date rather than access date
+PASS uploaded custom CSL citation layout determines the output
+15 tests passed
+PASS reference and in-text previews render independently
+PASS in-text rich/plain clipboard and independent button state
+PASS in-text copy confirmation resets
+PASS auto-copy still copies full reference
+PASS plain copy still copies full reference
+PASS edited metadata refreshes output and clears confirmation
+PASS clipboard failure never claims success
+PASS clipboard fallback copies in-text citation
+8 popup-controller tests passed (mock APIs)
+PASS JavaScript syntax checks
+Not rerun: jsdom integration suite (dependency unavailable). Native Opera GX installation/system clipboard not live-tested.
