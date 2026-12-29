@@ -25,3 +25,6 @@ footer{display:flex;justify-content:space-between;gap:7px;align-items:center;fle
 .in-text-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
 .in-text-preview{font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;padding:9px 12px;border:1px solid var(--border);background:var(--surface);border-radius:7px;overflow-wrap:anywhere;min-width:0}
 #copyInText{min-width:115px;white-space:nowrap}
+
+/* Shared, persistent copy preferences. */
+.copy-options{display:grid;gap:4px;justify-items:start;flex-shrink:0}.copy-options .switch{white-space:nowrap;cursor:pointer}

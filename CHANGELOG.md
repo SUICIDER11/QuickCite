@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 — 2026-12-29
+- Both full-reference and in-text copying use Times New Roman by default.
+- Replace the Plain text button with the persistent Match document font option, preserving CSL formatting without forcing a font.
+- Auto-copy respects the same saved font preference; both modes retain the plain-text clipboard fallback.
+- Preserve animated “Copied” confirmation, citation styles, metadata and access dates.
+
 ## 1.0.3 — 2026-12-27
 - Generate and preview a separate in-text citation using the selected CSL style.
 - Copy in-text citations in rich and plain text with animated “Copied” feedback.

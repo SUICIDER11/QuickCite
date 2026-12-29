@@ -1,5 +1,6 @@
-QuickCite 1.0.3 — validation results
-v24.24.0
+QuickCite 1.0.4 — validation results
+2026-12-29
+
 PASS journal DOI precedes final YMD access date and formatting retained
 PASS webpage URL and access date
 PASS no DOI or URL but access date retained
@@ -17,13 +18,23 @@ PASS in-text citation uses publication date rather than access date
 PASS uploaded custom CSL citation layout determines the output
 15 tests passed
 PASS reference and in-text previews render independently
-PASS in-text rich/plain clipboard and independent button state
+PASS default in-text copy has Times New Roman and independent button state
 PASS in-text copy confirmation resets
-PASS auto-copy still copies full reference
-PASS plain copy still copies full reference
+PASS default full reference copies Times New Roman without changing CSL formatting
+PASS match document font choice is saved and clears feedback
+PASS match document font preserves original rich reference HTML
+PASS match document font preserves original rich in-text HTML
+PASS switching off document font restores Times New Roman
+PASS copy preferences never alter CSL preview or citation metadata
+PASS saved match font preference loads before automatic full-reference copy
+PASS automatic full-reference copy also respects Times New Roman
+PASS fresh install defaults to Times New Roman and no auto-copy
 PASS edited metadata refreshes output and clears confirmation
 PASS clipboard failure never claims success
-PASS clipboard fallback copies in-text citation
-8 popup-controller tests passed (mock APIs)
-PASS JavaScript syntax checks
-Not rerun: jsdom integration suite (dependency unavailable). Native Opera GX installation/system clipboard not live-tested.
+PASS fallback copies Times New Roman in-text HTML and plain text
+PASS fallback preserves rich reference with document font
+16 popup-controller tests passed (mock APIs)
+
+All 31 automated core and isolated popup-controller checks passed.
+JavaScript syntax, manifest, control wiring, ZIP integrity and unchanged third-party files also checked.
+DOM integration suite updated, but jsdom is not installed. Actual Opera GX and destination-document paste were not live-tested.

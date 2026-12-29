@@ -2,7 +2,10 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QuickCite</title><link rel="stylesheet" href="popup.css"></head>
 <body>
-<header><div class="brand"><img src="icons/48.png" width="32" height="32" alt=""><h1>QuickCite</h1></div><label class="switch"><input id="autoCopy" type="checkbox"> <span>Auto-copy</span></label></header>
+<header><div class="brand"><img src="icons/48.png" width="32" height="32" alt=""><h1>QuickCite</h1></div><div class="copy-options">
+  <label class="switch"><input id="autoCopy" type="checkbox"> <span>Auto-copy</span></label>
+  <label class="switch" title="Keep citation formatting, but use the receiving document's font instead of Times New Roman."><input id="matchDocumentFont" type="checkbox"> <span>Match document font</span></label>
+</div></header>
 <main>
   <div class="stylebar"><div><span class="small">Citation style</span><div id="styleName">Leeds Harvard · Accessed YMD</div></div><button id="styleToggle" class="secondary" type="button" aria-expanded="false">Change</button></div>
   <section id="stylePanel" hidden>
@@ -14,7 +17,7 @@
   <div id="status" class="status" role="status" aria-live="polite">Reading current page…</div>
   <div class="output-label" id="referenceLabel">Full reference</div>
   <div id="preview" class="reference" aria-label="Formatted citation" aria-live="polite">Preparing reference…</div>
-  <div class="actions"><button id="copyRich" type="button" class="primary" disabled><span class="copy-label">Copy citation</span></button><button id="copyPlain" type="button" class="secondary" disabled>Plain text</button></div>
+  <div class="actions"><button id="copyRich" type="button" class="primary" disabled><span class="copy-label">Copy citation</span></button></div>
   <section class="in-text-section" aria-labelledby="inTextLabel">
     <div class="output-label" id="inTextLabel">In-text citation</div>
     <div class="in-text-row">

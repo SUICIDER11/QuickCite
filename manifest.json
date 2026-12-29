@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "QuickCite \u2014 One-click citations",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Copy full references and in-text citations from the current page using your CSL style.",
   "permissions": [
     "activeTab",
